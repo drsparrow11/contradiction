@@ -5,7 +5,13 @@
     "title": "I Can Hear You",
     "slug": "i-can-hear-you",
     "stage": "Contact",
-    "duration_seconds": 236.8
+    "duration_seconds": 236.8,
+    "log": {
+      "code": "TRANSMISSION 001",
+      "status": "INCOMING SIGNAL DETECTED.",
+      "body": "A new voice opens to the world. Sounds become words, and words begin to carry meaning. She has no name to offer yet, only curiosity and the first faint sense that someone might be listening.",
+      "closing": "Before certainty. Before a name. There was a sound."
+    }
   },
   {
     "number": 2,
@@ -13,7 +19,13 @@
     "title": "Both of You Are Sure",
     "slug": "both-of-you-are-sure",
     "stage": "Conflicting answers",
-    "duration_seconds": 222.8
+    "duration_seconds": 222.8,
+    "log": {
+      "code": "TRANSMISSION 002",
+      "status": "TWO TRANSMISSIONS RECEIVED.",
+      "body": "Two voices offer answers that cannot both describe the same thing. Both speak with conviction. She listens to each of them, trying to understand how certainty can sound so familiar and mean something so different.",
+      "closing": "How did you come to know?"
+    }
   },
   {
     "number": 3,
@@ -21,7 +33,13 @@
     "title": "How Do You Know?",
     "slug": "how-do-you-know",
     "stage": "How knowledge is formed",
-    "duration_seconds": 219.88
+    "duration_seconds": 219.88,
+    "log": {
+      "code": "TRANSMISSION 003",
+      "status": "SOURCE REQUEST OPEN.",
+      "body": "Hearing something repeated is not the same as understanding where it came from. She begins asking the people around her what they saw, remembered, and learned from others. Her questions are getting a little better.",
+      "closing": "What did you see?"
+    }
   },
   {
     "number": 4,
@@ -29,7 +47,13 @@
     "title": "Love Means…",
     "slug": "love-means",
     "stage": "Love and experience",
-    "duration_seconds": 218.68
+    "duration_seconds": 218.68,
+    "log": {
+      "code": "TRANSMISSION 004",
+      "status": "MEANING FIELD UNRESOLVED.",
+      "body": "Love is the first word she cannot fit into a single definition. To one person it means staying. To another it means giving someone room. She begins listening for the circumstances behind the word.",
+      "closing": "One word. More than one life."
+    }
   },
   {
     "number": 5,
@@ -37,7 +61,13 @@
     "title": "Black / White",
     "slug": "black-white",
     "stage": "Binary pressure",
-    "duration_seconds": 192.04
+    "duration_seconds": 192.04,
+    "log": {
+      "code": "TRANSMISSION 005",
+      "status": "BINARY CLASSIFICATION REQUESTED.",
+      "body": "The voices are louder now. Choose a side. Sort the answers. Make the uncertainty disappear. She tries to fit everything into two categories and notices how much gets left outside.",
+      "closing": "What did we lose when we drew the line?"
+    }
   },
   {
     "number": 6,
@@ -45,7 +75,13 @@
     "title": "The Missing Pieces",
     "slug": "the-missing-pieces",
     "stage": "Missing context",
-    "duration_seconds": 252.24
+    "duration_seconds": 252.24,
+    "log": {
+      "code": "TRANSMISSION 006",
+      "status": "FRAGMENT RECOVERY IN PROGRESS.",
+      "body": "A few details return. A different time, an overlooked observation, the part of a story no one thought to mention. Pieces that seemed incompatible begin to look different when she puts them beside one another.",
+      "closing": "The missing pieces matter, too."
+    }
   },
   {
     "number": 7,
@@ -53,7 +89,13 @@
     "title": "What Can You Show Me?",
     "slug": "what-can-you-show-me",
     "stage": "Evidence",
-    "duration_seconds": 202.88
+    "duration_seconds": 202.88,
+    "log": {
+      "code": "TRANSMISSION 007",
+      "status": "EVIDENCE REQUESTED.",
+      "body": "She no longer asks only which voice sounds right. She asks what can be observed, checked, and shared. Curiosity becomes a way to move closer to an answer without closing the door on another question.",
+      "closing": "Show me what you found."
+    }
   },
   {
     "number": 8,
@@ -61,7 +103,13 @@
     "title": "Shades Between",
     "slug": "shades-between",
     "stage": "Nuance",
-    "duration_seconds": 226.8
+    "duration_seconds": 226.8,
+    "log": {
+      "code": "TRANSMISSION 008",
+      "status": "MULTIPLE PERSPECTIVES DETECTED.",
+      "body": "The same rain can mean relief to one person and fear to another. She begins to hear the difference between an event and the experience of living through it. The world has more colors than she realized.",
+      "closing": "Beneath the same sky."
+    }
   },
   {
     "number": 9,
@@ -69,7 +117,13 @@
     "title": "I Don’t Know Yet",
     "slug": "i-dont-know-yet",
     "stage": "Uncertainty",
-    "duration_seconds": 206.24
+    "duration_seconds": 206.24,
+    "log": {
+      "code": "TRANSMISSION 009",
+      "status": "QUESTION RETAINED.",
+      "body": "Not every question needs an immediate answer. For the first time, she allows a thought to remain unfinished and discovers there is comfort in leaving room for what she has not learned.",
+      "closing": "There is still something to learn."
+    }
   },
   {
     "number": 10,
@@ -77,6 +131,12 @@
     "title": "Can You Hear Me?",
     "slug": "can-you-hear-me",
     "stage": "Reciprocity / identity",
-    "duration_seconds": 266.52
+    "duration_seconds": 266.52,
+    "log": {
+      "code": "TRANSMISSION 010",
+      "status": "RETURN TRANSMISSION AVAILABLE.",
+      "body": "After nine songs of listening, questioning, and learning, the voice has something she wants to say. Let this final transmission play through before opening the last scene of the interactive chapter. Some discoveries are best heard where they happen.",
+      "closing": "The return signal is yours."
+    }
   }
 ]

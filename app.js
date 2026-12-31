@@ -39,7 +39,7 @@ $('#settings').onclick=()=>{
  const l=add('label','Volume '),v=add('input','',l)
  v.type='range';v.value=audio.volume*100;v.oninput=()=>{state.volume=v.value/100;settings()}
  button('Reset progress',()=>{
-   popup('Reset progress?');add('p','Clear visited tracks, saved choices and open fragments, then return to first contact?')
+   popup('Reset progress?');add('p','Clear recovered logs, visited tracks, saved choices and open fragments, then return to first contact?')
    button('Cancel',()=>dialog.close())
    button('Reset',()=>{state.visited=[];clearStory();save();select(0);positions.clear();show(0)})
  }).className='outline'
@@ -120,6 +120,30 @@ async function reveal(){
    show(10)
  }catch{if(target.isConnected)add('p','Final transmission unavailable. Please try again.',target)}
 }
+function logButton(i,parent,fromArchive=false){
+ const log=tracks[i].log
+ const trigger=button('Signal Log',()=>{
+   const offset=dialog.scrollTop
+   popup('Signal Log')
+   const fragment=add('div','')
+   fragment.className='recovered'
+   add('div',log.code,fragment)
+   add('small',log.status,fragment)
+   add('p',log.body,fragment)
+   add('p',log.closing,fragment)
+   if(fromArchive){
+     button('← Archive',()=>{
+       archive()
+       dialog.scrollTop=offset
+       panel.querySelector('[data-log="'+i+'"]').focus({preventScroll:true})
+     }).className='outline'
+   }else button('Return to transmission',()=>dialog.close()).className='outline'
+ },parent)
+ trigger.className='logLink'
+ trigger.dataset.log=i
+ trigger.ariaLabel='Signal Log · '+log.code+' · '+tracks[i].title
+ trigger.setAttribute('aria-haspopup','dialog')
+}
 function story(n,reply){
  if(reply){greeting=reply;state.hello=reply==='Hello.'}
  state.last=n;save()
@@ -127,7 +151,9 @@ function story(n,reply){
  const page=add('section','',main);page.className='spread'
  const left=add('div','',page);artButton(n-1,left)
  const right=add('div','',page);right.className='story'
- add('div',number(n-1)+' / 10   ·   '+tracks[n-1].title,right).className='folio'
+ const folio=add('div','',right);folio.className='folio'
+ add('span',number(n-1)+' / 10   ·   '+tracks[n-1].title,folio)
+ logButton(n-1,folio)
  add('div',visible?(answered?'Listener':'Final transmission'):'Unknown signal',right).className='tag'
  const h=add('h1',entry.line,right);h.tabIndex=-1
  if(n===1&&greeting==='Hello.')h.textContent='Hello.\nDid I say it back right?'
@@ -232,7 +258,9 @@ function archive(){
    if(state.visited?.includes(i))add('small','✓',row).title='Visited'
    add('small',clock(Math.round(t.duration_seconds)),row)
    button('Lyrics',()=>lyrics(i),row).ariaLabel='Lyrics for '+t.title
-   videoEntry(entry,t)
+   const links=add('div','',entry);links.className='entryLinks'
+   videoEntry(links,t)
+   if(state.visited?.includes(i))logButton(i,links,true)
  })
  button('Return to conversation',()=>dialog.close()).className='outline'
 }
