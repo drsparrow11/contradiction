@@ -1,6 +1,6 @@
 const fs=require('node:fs'), path=require('node:path'), http=require('node:http')
 const routes=new Map()
-for(const file of ['index.html','signal.svg','style.css','signal.js','app.js','tracks.json'])
+for(const file of ['index.html','chapter-cover.jpg','signal.svg','style.css','signal.js','app.js','tracks.json'])
   routes.set('/'+file,path.join(__dirname,file))
 const tracks=JSON.parse(fs.readFileSync(routes.get('/tracks.json'),'utf8').replace(/^\uFEFF/,''))
 routes.set('/art/chapter-cover.webp',path.join(__dirname,'art','chapter-cover.webp'))
@@ -11,7 +11,7 @@ for(const t of tracks){
   routes.set('/lyrics/'+id+'.txt',path.join(__dirname,'lyrics',id+'.txt'))
 }
 for(const [url,file] of routes) if(!fs.existsSync(file)) throw Error('Missing '+url)
-const types={webp:"image/webp",svg:'image/svg+xml',html:'text/html',css:'text/css',js:'text/javascript',json:'application/json',txt:'text/plain',mp3:'audio/mpeg'}
+const types={jpg:'image/jpeg',webp:"image/webp",svg:'image/svg+xml',html:'text/html',css:'text/css',js:'text/javascript',json:'application/json',txt:'text/plain',mp3:'audio/mpeg'}
 http.createServer((req,res)=>{
   const url=req.url.split('?')[0]
   if(url==='/' || url==='/contradiction')return res.writeHead(302,{Location:'/contradiction/'}).end()

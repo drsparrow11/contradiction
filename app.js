@@ -39,15 +39,15 @@ $('#settings').onclick=()=>{
  const l=add('label','Volume '),v=add('input','',l)
  v.type='range';v.value=audio.volume*100;v.oninput=()=>{state.volume=v.value/100;settings()}
  button('Reset progress',()=>{
-   popup('Reset progress?');add('p','Clear visited tracks and return to first contact?')
+   popup('Reset progress?');add('p','Clear visited tracks, saved choices and open fragments, then return to first contact?')
    button('Cancel',()=>dialog.close())
-   button('Reset',()=>{state.visited=[];clearStory();save();select(0);show(0)})
+   button('Reset',()=>{state.visited=[];clearStory();save();select(0);positions.clear();show(0)})
  }).className='outline'
  add('p','An interactive story · Scripted transmission')
  add('small','An original narrative music project by Sparrow x Echo. AI-assisted tools were used with human direction, writing, editing, curation and final creative choices by Sparrow.')
 }
 function mark(i){state.visited=[...new Set([...(state.visited||[]),i])];save()}
-// Scripted encounters. Choices are local to this visit.
+// Scripted encounters. Only predefined choices are saved on this device.
 const encounters=[
  null,
  {line:'I can hear you.\nCan you stay a little longer?'},
@@ -87,10 +87,11 @@ const encounters=[
  ['Keep listening.','I can wait here with you. We’ll listen for the next report.']]},
  {line:'You’ve been listening to me.\nMay I tell you something?',hint:'The final transmission reveals who is speaking.'}
 ]
-let answers={},greeting='',ending='',answered=false
+const positions=new Map()
+let answers=state.answers||{},greeting=state.hello?'Hello.':'',ending='',answered=false
 function clearStory(){
  answers={};greeting='';ending='';answered=false
- delete state.last;delete state.complete
+ delete state.answers;delete state.hello;delete state.last;delete state.complete
 }
 function cover(i){
  const img=document.createElement('img')
@@ -120,7 +121,7 @@ async function reveal(){
  }catch{if(target.isConnected)add('p','Final transmission unavailable. Please try again.',target)}
 }
 function story(n,reply){
- if(reply)greeting=reply
+ if(reply){greeting=reply;state.hello=reply==='Hello.'}
  state.last=n;save()
  const entry=encounters[n],final=n===10,visible=final&&ending
  const page=add('section','',main);page.className='spread'
@@ -137,7 +138,7 @@ function story(n,reply){
    const exclusive=n===5||n===9
    let bits=answers[n]||0
    function render(){
-     answers[n]=bits
+     answers[n]=bits;state.answers=answers;save()
      const all=bits===2**entry.choices.length-1
      h.textContent=n===2&&bits?(all?entry.together:'There’s another voice.'):entry.line
      response.textContent=all&&n!==2?entry.together||'':''
@@ -175,12 +176,15 @@ function story(n,reply){
 function show(n,reply=''){
  if(n!==10){ending='';answered=false}
  dialog.close();scene=n;main.replaceChildren()
+ document.body.dataset.phase=n<2?'curious':n<5?'divided':n<7?'fragmented':n<10?'clear':ending?'connected':'clear'
+ syncIdle()
+ update()
  if(n){mark(n-1);story(n,reply);return}
  main.innerHTML=`<section><figure aria-hidden="true"><canvas></canvas>${$('.brand').firstElementChild.outerHTML}</figure><div class="tag">Unknown signal</div><h1 tabindex="-1">I heard something.<br>Was that you?</h1><div class="actions"></div></section>`
  const actions=$('.actions')
  button('Hello.',()=>show(1,'Hello.'),actions).className='primary'
  button('I’m listening.',()=>show(1,'I’m listening.'),actions)
- if(state.last>1)button('Resume '+number(state.last-1),()=>show(state.last),actions)
+ if(state.last>=1&&state.last<=tracks.length)button('Resume '+number(state.last-1),()=>show(state.last),actions)
  paint();$('h1').focus({preventScroll:true});main.scrollTop=0
 }
 function archive(){
@@ -220,17 +224,33 @@ async function lyrics(i,confirmed=false){
  }catch{pre.textContent='Lyrics not yet connected.'}
 }
 $('#lyrics').onclick=()=>lyrics(current)
+// Scene changes never replace a playing source. Remember paused positions
+// in memory only, so revisiting a track can resume it without seeking.
+function syncIdle(){
+ if(audio.paused && scene && current!==scene-1)select(scene-1)
+}
 function update(){
  const playing=!audio.paused
+ const different=scene && scene!==current+1
+ $('#playerInfo').textContent=different
+   ? (playing?'Playing ':'Selected ')+number(current)+' · Scene '+number(scene-1)
+   : 'Sparrow x Echo'
+ $('#lyrics').ariaLabel='Lyrics for '+tracks[current].title
  $('#play').ariaLabel=playing?'Pause':'Play'
  $('#play').innerHTML='<svg viewBox="0 0 24 24"><path d="'+(playing?'M6 4h4v16H6zM14 4h4v16h-4z':'M6 4l14 8-14 8z')+'"/></svg>'
  if($('.track'))$('.track').textContent=scene===current+1&&playing?'Pause':'Play '+number(scene-1)
 }
 function select(i){
+ if(current!==i && audio.paused && audio.currentTime>0 && !audio.ended)
+   positions.set(current,audio.currentTime)
  current=i
  $('.tile').replaceChildren(cover(i))
  $('#title').textContent=tracks[i].title
  audio.src='audio/'+id(i)+'.mp3'
+ if(positions.has(i)){
+   audio.currentTime=positions.get(i)
+   positions.delete(i)
+ }
  $('#duration').textContent=clock(Math.round(tracks[i].duration_seconds))
  $('#seek').max=tracks[i].duration_seconds;$('#seek').value=0;$('#time').textContent='0:00'
  update()
@@ -243,7 +263,10 @@ function request(i,confirmed=false){
  else audio.pause()
 }
 audio.onplaying=()=>{mark(current);update()}
-audio.onpause=update
+audio.onpause=()=>{
+ if(audio.paused)syncIdle()
+ update()
+}
 audio.onerror=()=>{$('#title').textContent='Not yet connected';update()}
 audio.ontimeupdate=()=>{$('#time').textContent=clock(audio.currentTime);$('#seek').value=audio.currentTime}
 $('#seek').oninput=e=>audio.currentTime=Number(e.target.value)
