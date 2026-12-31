@@ -2,18 +2,20 @@
 
 Sparrow x Echo · A story about hearing the world
 
-Run locally with Node.js from this folder using `node preview.cjs "<packet directory>"`. Open http://127.0.0.1:4173/ on the same computer. Stop with Ctrl+C. The review server maps only the site files, ten MP3s ten draft texts and eleven approved image selections. Keep the private packet separate. No build or dependencies required.
+This repository is a self-contained static site. The project root is the Pages source. No build, API, or external media server is needed.
 
-The static interface uses relative media URLs. Local review only. No media is bundled. Before release, supply approved web assets and reviewed lyric text, replace draft labeling, and verify all paths on the intended host.
+## Local review
 
-## Review checklist
+Run `node preview.cjs` with Node.js and open http://127.0.0.1:4174/contradiction/ to test the project subpath. Stop with Ctrl+C. The server checks that all referenced assets exist.
 
-- Start with silent first contact. Try both replies and play 01.
-- Continue while listening. Open both messages in either order. Switch songs separately.
-- Check all ten archive entries, seek, previous, next, volume and pause.
-- Check the warning before 10 playback and lyrics. Cancel without switching songs.
-- Reload to check visited marks. Reset from Settings and verify marks clear.
-- Check Tab, Enter, Escape, reduced motion, phone width and desktop.
+- Start silently, choose a greeting, and try both accounts on track 02.
+- Continue through all ten encounters while a track plays. Use Play in a scene to switch songs.
+- Check the archive’s story links, images, playback, lyrics, seeking and volume.
+- Check the final warning, explicit reveal, listener response and replay.
+- Refresh to resume, then reset from Settings. Check keyboard navigation and reduced motion.
 
-Conversations 01–10 are scripted proposals for review. Open a Story link to navigate silently or use Play to change songs. Check the explicit final reveal, reply and replay. Sung lyric verification is pending.
+## Assets
 
+The ten track entries in tracks.json map to numbered files in art/, audio/ and lyrics/. The chapter cover is art/chapter-cover.webp. Only selected web copies belong here. Keep original masters, production notes and source packets outside the repository.
+
+The lyric texts are writing drafts pending comparison with the sung recordings. Preserve the final two nonempty lines of the last song when reviewing its closing dialogue. The spoiler controls guide readers during normal navigation. All static assets are directly accessible if published.

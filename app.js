@@ -94,7 +94,7 @@ function clearStory(){
 }
 function cover(i){
  const img=document.createElement('img')
- img.src='art/'+(i<0?'chapter-cover':id(i))+'.png'
+ img.src='art/'+(i<0?'chapter-cover':id(i))+'.webp'
  img.alt=(i<0?'CONTRADICTION':tracks[i].title)+' cover'
  return img
 }
@@ -111,10 +111,11 @@ async function reveal(){
  try{
    const res=await fetch('lyrics/'+id(9)+'.txt')
    if(!res.ok)throw Error()
-   const match=(await res.text()).match(/\[Outro[^\]]*\]\s*([^\[]+)\[Silence\]/)
-   if(!match)throw Error()
+   // Only the two closing lines are shown after the explicit reveal.
+   const lines=(await res.text()).split(/\r?\n/).filter(line=>line.trim())
+   if(lines.length<2)throw Error()
    if(!target.isConnected)return
-   ending=match[1].trim().replace(/\r?\n\s*\n/g,'\n')
+   ending=lines.slice(-2).join('\n')
    show(10)
  }catch{if(target.isConnected)add('p','Final transmission unavailable. Please try again.',target)}
 }
@@ -215,7 +216,7 @@ async function lyrics(i,confirmed=false){
  try{
    const res=await fetch('lyrics/'+id(i)+'.txt')
    if(!res.ok)throw Error()
-   pre.textContent=(await res.text()).replace(/^\s*\[.*?\]\s*$/gm,'').trim()
+   pre.textContent=(await res.text()).trim()
  }catch{pre.textContent='Lyrics not yet connected.'}
 }
 $('#lyrics').onclick=()=>lyrics(current)
@@ -257,7 +258,3 @@ function move(dir){
 $('#prev').onclick=()=>move(-1)
 $('#next').onclick=()=>move(1)
 settings();select(0);show(0)
-
-
-
-
