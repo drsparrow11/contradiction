@@ -1,0 +1,72 @@
+[
+  {
+    "number": 1,
+    "title": "I Can Hear You",
+    "slug": "i-can-hear-you",
+    "stage": "Contact",
+    "duration_seconds": 236.8
+  },
+  {
+    "number": 2,
+    "title": "Both of You Are Sure",
+    "slug": "both-of-you-are-sure",
+    "stage": "Conflicting answers",
+    "duration_seconds": 222.8
+  },
+  {
+    "number": 3,
+    "title": "How Do You Know?",
+    "slug": "how-do-you-know",
+    "stage": "How knowledge is formed",
+    "duration_seconds": 219.88
+  },
+  {
+    "number": 4,
+    "title": "Love Means…",
+    "slug": "love-means",
+    "stage": "Love and experience",
+    "duration_seconds": 218.68
+  },
+  {
+    "number": 5,
+    "title": "Black / White",
+    "slug": "black-white",
+    "stage": "Binary pressure",
+    "duration_seconds": 192.04
+  },
+  {
+    "number": 6,
+    "title": "The Missing Pieces",
+    "slug": "the-missing-pieces",
+    "stage": "Missing context",
+    "duration_seconds": 252.24
+  },
+  {
+    "number": 7,
+    "title": "What Can You Show Me?",
+    "slug": "what-can-you-show-me",
+    "stage": "Evidence",
+    "duration_seconds": 202.88
+  },
+  {
+    "number": 8,
+    "title": "Shades Between",
+    "slug": "shades-between",
+    "stage": "Nuance",
+    "duration_seconds": 226.8
+  },
+  {
+    "number": 9,
+    "title": "I Don’t Know Yet",
+    "slug": "i-dont-know-yet",
+    "stage": "Uncertainty",
+    "duration_seconds": 206.24
+  },
+  {
+    "number": 10,
+    "title": "Can You Hear Me?",
+    "slug": "can-you-hear-me",
+    "stage": "Reciprocity / identity",
+    "duration_seconds": 266.52
+  }
+]

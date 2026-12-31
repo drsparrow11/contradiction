@@ -1,0 +1,11 @@
+*.wav
+*.mp3
+*.flac
+*.txt
+PRIVATE*
+*Site Packet*/
+audio-*/
+lyrics-drafts/
+assets/audio/
+node_modules/
+.env*
