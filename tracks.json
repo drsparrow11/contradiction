@@ -1,6 +1,7 @@
 [
   {
     "number": 1,
+    "youtubeId": "4FmsVb86vRk",
     "title": "I Can Hear You",
     "slug": "i-can-hear-you",
     "stage": "Contact",
@@ -8,6 +9,7 @@
   },
   {
     "number": 2,
+    "youtubeId": "GKG2hxTwlaA",
     "title": "Both of You Are Sure",
     "slug": "both-of-you-are-sure",
     "stage": "Conflicting answers",
@@ -15,6 +17,7 @@
   },
   {
     "number": 3,
+    "youtubeId": "0HeTBfNwmEI",
     "title": "How Do You Know?",
     "slug": "how-do-you-know",
     "stage": "How knowledge is formed",
@@ -22,6 +25,7 @@
   },
   {
     "number": 4,
+    "youtubeId": "Qo1eFwPWlLo",
     "title": "Love Means…",
     "slug": "love-means",
     "stage": "Love and experience",
@@ -29,6 +33,7 @@
   },
   {
     "number": 5,
+    "youtubeId": "7mAAXye2IeM",
     "title": "Black / White",
     "slug": "black-white",
     "stage": "Binary pressure",
@@ -36,6 +41,7 @@
   },
   {
     "number": 6,
+    "youtubeId": "Y5qFdpWsT0o",
     "title": "The Missing Pieces",
     "slug": "the-missing-pieces",
     "stage": "Missing context",
@@ -43,6 +49,7 @@
   },
   {
     "number": 7,
+    "youtubeId": "xd5I80cBjsE",
     "title": "What Can You Show Me?",
     "slug": "what-can-you-show-me",
     "stage": "Evidence",
@@ -50,6 +57,7 @@
   },
   {
     "number": 8,
+    "youtubeId": "Xqt6P_jV6Rc",
     "title": "Shades Between",
     "slug": "shades-between",
     "stage": "Nuance",
@@ -57,6 +65,7 @@
   },
   {
     "number": 9,
+    "youtubeId": "V-Ed3Bwyzkw",
     "title": "I Don’t Know Yet",
     "slug": "i-dont-know-yet",
     "stage": "Uncertainty",
@@ -64,6 +73,7 @@
   },
   {
     "number": 10,
+    "youtubeId": "6psDiRRndus",
     "title": "Can You Hear Me?",
     "slug": "can-you-hear-me",
     "stage": "Reciprocity / identity",

@@ -164,3 +164,10 @@ article>.art{width:134px;margin:15px auto}
  .transport{grid-area:1/4/2/6;justify-self:end}
  #seek{grid-column:2/5}#duration{grid-column:5;justify-self:end}
 }
+.video{display:flex;align-items:center;flex-wrap:wrap;padding:0 0 5px 50px;gap:0 12px}
+.video a,.video button{display:inline-flex;align-items:center;min-height:34px;padding:0 5px;color:var(--lav);font:12px Consolas,monospace;letter-spacing:.035em;text-decoration:none}
+.video a:hover,.video button:hover,.video a:focus-visible{color:var(--mint);text-decoration:underline;text-underline-offset:4px}
+.video small{width:100%;margin:0}
+.playlist{justify-content:center;padding:0 0 10px}
+.playlist a{color:var(--mint)}
+@media(max-width:740px){.video:not(.playlist){padding-left:36px}.video a,.video button{min-height:40px}}

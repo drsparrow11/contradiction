@@ -187,14 +187,44 @@ function show(n,reply=''){
  if(state.last>=1&&state.last<=tracks.length)button('Resume '+number(state.last-1),()=>show(state.last),actions)
  paint();$('h1').focus({preventScroll:true});main.scrollTop=0
 }
+function youtube(parent,label,url,subject){
+ const link=add('a',label+' ↗',parent)
+ link.href=url
+ link.target='_blank'
+ link.rel='noopener noreferrer'
+ link.ariaLabel=label+' — '+subject+' (opens in a new tab)'
+ return link
+}
+function videoEntry(parent,track){
+ const line=add('div','',parent)
+ line.className='video'
+ const watch=()=>youtube(line,'Watch on YouTube','https://www.youtube.com/watch?v='+track.youtubeId,track.title)
+ if(track.number!==10){watch();return}
+ function gate(){
+   line.replaceChildren()
+   const open=button('Watch on YouTube ↗',()=>{
+     line.replaceChildren()
+     add('small','Track 10 reveals the identity of the unknown signal.',line)
+     button('Cancel',()=>gate().focus(),line)
+     watch().focus()
+   },line)
+   open.ariaLabel='Watch on YouTube — '+track.title+' (spoiler warning)'
+   return open
+ }
+ gate()
+}
 function archive(){
  popup('Track archive')
  add('p','CH. 01  /  CONTRADICTION   ·   37:25')
  add('small','Sparrow x Echo · A story about hearing the world')
  artButton(-1,panel)
+ const playlist=add('div','')
+ playlist.className='video playlist'
+ youtube(playlist,'Full chapter on YouTube','https://www.youtube.com/playlist?list=PLawBtV-1ktCY','CONTRADICTION')
 
  tracks.forEach((t,i)=>{
-   const row=add('div','');row.className='row'+(i===current?' selected':'')
+   const entry=add('div','')
+   const row=add('div','',entry);row.className='row'+(i===current?' selected':'')
    artButton(i,row);button('Story '+number(i),()=>show(i+1),row).className='storyLink'
    const playing=current===i&&!audio.paused
    const b=button((playing?'Ⅱ ':'▷ ')+t.title,()=>{request(i)},row)
@@ -202,6 +232,7 @@ function archive(){
    if(state.visited?.includes(i))add('small','✓',row).title='Visited'
    add('small',clock(Math.round(t.duration_seconds)),row)
    button('Lyrics',()=>lyrics(i),row).ariaLabel='Lyrics for '+t.title
+   videoEntry(entry,t)
  })
  button('Return to conversation',()=>dialog.close()).className='outline'
 }
